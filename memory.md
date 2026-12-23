@@ -2,35 +2,41 @@
 
 ## Product intent & audience
 
-- Minchi is a business management platform product site (marketing/explainer site) built with Vite + React.
-- Target audience: multi-business owners and their teams (e.g., accountants, collaborators); site sells the idea of consolidating scattered business info (sales, documents, dashboards, accountant/AI chat, external systems).
-- The site tells the story of three owners — Peter (Europe), Hannah (USA), Saman (Sri Lanka) — who run a shared portfolio of 12 businesses and adopt Minchi to solve shared pain points (paper chaos, delayed info, gut-feel decisions, chasing people).
+- Redesign of Minchi website into a modern, minimal, premium brand experience.
+- Showcases two main offerings: **Minchi Operate** and **Minchi Business**; also Apps page and Contact page.
+- Audience: businesses evaluating Minchi products; site must feel production-grade.
+- Site is deployed/hosted on Railway (railway.app).
+- **Minchi Finance** is the core Minchi module/app, presented under Minchi Apps only (not as a separate homepage ecosystem item): consolidates financial data from connected modules automatically, no accounting knowledge needed. Philosophy: "Understand your business finances — no accountant needed." Platforms: Web, Android, iOS.
 
 ## Brand personality & voice
 
-- Storytelling-oriented: content framed as a narrative with characters, chapters, pull-quotes, and an epilogue inviting visitors to "make it their own story."
-- Warm but cinematic; ends with a clear contact call-to-action.
+- Minimal, premium, refined; avoid cookie-cutter or generic templates.
+- Official Minchi icon (`Minchi_Logo.png`) is canonical for all brand-mark contexts.
+- Finance marketing copy favors plain-language value story (no double entry, everything collects into Finance) over accounting jargon/feature lists.
 
 ## Visual design & UX direction
 
-- Shared design system: design tokens, shared components (`Reveal`, `PageHero`, `useInView`) and CSS utility classes — new pages should reuse these conventions.
-- Standard page style is light: white backgrounds with subtle grid pattern and soft orange glow; dark-on-white text. Hero sections should match this light background — the home hero was converted from a dark starry theme to white, consistent with other page heroes.
-- Preferred patterns: scroll-driven storytelling with numbered chapter nodes on a central alternating timeline; animated SVG scenes per chapter (pulsing nodes, flowing light comets, floating receipts, breathing chart bars); "meet the cast" cards with flags, local times, and one-line motivations.
-- Animated world map scene in the hero: light owner cards, navy labels/dots, orange-yellow pulses flowing into a Minchi HQ hub.
-- Animated graphics are valued; all motion must respect `prefers-reduced-motion`.
-- Avoid generic step-grid/list page layouts — user explicitly dislikes pages that look like other pages; prefer distinctive, story-style layouts.
+- Framework: Vite + React (JSX), Tailwind CSS, Lucide React icons, `@/` path alias → `src/`.
+- Homepage "How would you like to manage your business?" tiles: Minchi Pro tile navy background, Minchi AI tile white — each tile color-matches its logo's background, logos filling the tile.
+- Apps hero: description sentence removed; device graphic sits beside text only.
+- Business "What we do" steps (01 Gather, 02 Extract, 03 Process, 04 Report): animated 01–04 stage graphic with traveling highlight ring was removed per user direction; section now goes straight from heading to the four text columns. Unused component and animation keyframes were fully deleted.
+- Ecosystem section: single vertical card, top-to-bottom story — Operate → Minchi hub → Business — with labeled connection lines and moving dots. No chips, side-by-side cards, caption pills, or glow rings.
+- Homepage ecosystem checklist no longer lists Minchi Finance as a separate line item; Finance is mentioned only within the Minchi Apps entry ("POS, sales, stock, staff and more, with Minchi Finance as its core module (under development)") in both the Apps bullet and the paragraph above it.
+- Apps page: featured Finance section directly below hero — "Core module" badge with live pulse, "Under development" badge, philosophy line, and money snapshot preview (Money Earned, Money Spent, Money Left, Customers Owe You, You Owe Others, Cash & Banks) with platform dev-status markers. Modules intro states every module feeds Finance.
+- Navigation: desktop "Log in" + "Let's Talk" CTA; mobile menu stacks "Log in" above "Let's Talk". Footer "Product access" column ("Log in", "Sign up"). Login/signup → external portal (`business.minchihq.com/login`, `/signup`).
 
 ## Decisions, constraints & rationale
 
-- How It Works page redesigned as a scroll-driven story; removed old step-grid and collaboration-loop sections.
-- Animated SVG story scenes live in a dedicated separate file for maintainability.
-- Pain points shown in a "Before Minchi" scene with four pain-point cards before the solution chapters.
-- Seven story chapters each map to a product capability: owners meeting, sales flowing in, documents organized, live dashboard, accountant, AI chat, external system integrations.
-- Hero background unified to white across pages (user request); world scene recolored accordingly.
-- Build verification after changes is part of the workflow.
+- Do not install extra UI/icon/theme packages beyond template defaults unless explicitly requested.
+- Contact form emails submissions to **minchihq@gmail.com** (tabular fields) via a free email-delivery service; one-time inbox confirmation required. Chosen to avoid backend setup on Railway.
+- Finance stays simple on the marketing site (value story, not full feature list); homepage ecosystem keeps Finance inside the Apps entry rather than as a standalone line, per user direction.
+- User prefers removing superseded graphics/components entirely (including unused styles) rather than leaving dead code.
+- Validation pattern: typecheck + production build before considering work complete.
 
 ## Open questions & assumptions
 
-- Whether other pages should also adopt the storytelling style or remain conventional.
-- Exact canonical product terminology and whether the seven capabilities match the real feature set (inferred from the redesign).
-- Whether the three characters (Peter, Hannah, Saman) and "12 businesses" are fixed brand canon or illustrative placeholders.
+- Assumed `Minchi_Logo.png` is the only approved brand icon.
+- Color/typography system not explicitly defined — inferred (navy/white noted for logo tiles).
+- Responsive breakpoints and accessibility requirements not yet specified.
+- Contact email delivery depends on one-time confirmation having been completed; delivery failures unverified.
+- Detailed Finance requirements doc exists (reports, AI integration, permissions, phases) but no dedicated Finance page yet — awaiting user decision.
